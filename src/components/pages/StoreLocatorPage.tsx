@@ -134,9 +134,9 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
   };
 
   return (
-    <div className="flex flex-1 flex-col text-[#0A1F3C]">
-      {/* 顶部亮色搜索与筛选栏（复刻参考图 2） */}
-      <div className="bg-white/80 px-3.5 pt-3 pb-2.5 space-y-2.5 border-b border-[#D6E8FA]">
+    <div className="flex flex-1 flex-col text-white">
+      {/* 顶部深海玻璃搜索与筛选栏 */}
+      <div className="border-b border-[#78D2FF]/18 bg-[#061C3B]/80 px-3.5 pt-3 pb-2.5 space-y-2.5 backdrop-blur-md">
         <div className="flex items-center gap-2">
           {/* 城市胶囊选择器 */}
           <div className="relative shrink-0">
@@ -149,26 +149,26 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
                 const first = DEMO_STORES.find((s) => s.city === nextCity);
                 if (first) setSelectedStoreId(first.id);
               }}
-              className="h-9.5 appearance-none rounded-full border border-[#BBD7F2] bg-white pl-3.5 pr-7 text-[13px] font-semibold text-[#0A1F3C] focus:border-[#168BFF] focus:outline-none"
+              className="dark-pill-glass h-9.5 appearance-none rounded-full pl-3.5 pr-7 text-[13px] font-semibold text-white focus:border-[#7EE2FF] focus:outline-none"
             >
               {CITIES.map((c) => (
-                <option key={c} value={c}>
+                <option key={c} value={c} className="bg-[#072144] text-white">
                   {c}
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#4D6E91]" />
+            <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8CE7FF]" />
           </div>
 
           {/* 胶囊搜索框 */}
-          <div className="flex h-9.5 min-w-0 flex-1 items-center gap-1.5 rounded-full border border-[#BBD7F2] bg-white px-3 focus-within:border-[#168BFF]">
-            <Search className="h-3.5 w-3.5 shrink-0 text-[#7A98B8]" />
+          <div className="dark-pill-glass flex h-9.5 min-w-0 flex-1 items-center gap-1.5 rounded-full px-3 focus-within:border-[#8CE7FF]">
+            <Search className="h-3.5 w-3.5 shrink-0 text-[#7EE2FF]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="搜索门店名称、商圈或地址"
-              className="min-w-0 flex-1 bg-transparent text-[12.5px] text-[#0A1F3C] placeholder:text-[#86A1BD] focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent text-[12.5px] text-white placeholder:text-[#86ACD0] focus:outline-none"
             />
           </div>
 
@@ -176,7 +176,7 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
           <button
             type="button"
             onClick={triggerDemoLocate}
-            className="flex h-9.5 shrink-0 items-center gap-1 rounded-xl border border-[#8FC9FA] bg-[#EDF7FF] px-2.5 text-[12.5px] font-semibold text-[#167CE8] active:scale-95 transition-transform"
+            className="flex h-9.5 shrink-0 items-center gap-1 rounded-full border border-[#7EE2FF]/45 bg-[#123D72]/75 px-3 text-[12.5px] font-semibold text-[#9EEBFF] hover:bg-[#168BFF]/35 active:scale-95 transition-all"
           >
             <Crosshair className="h-3.5 w-3.5" />
             <span>定位</span>
@@ -192,10 +192,10 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
                 key={item}
                 type="button"
                 onClick={() => setFilter(item)}
-                className={`min-h-[32px] shrink-0 whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-semibold transition-all ${
+                className={`min-h-[32px] shrink-0 whitespace-nowrap rounded-full px-3.5 text-[12px] font-semibold transition-all ${
                   active
-                    ? 'bg-[#DDF0FF] text-[#1274E0]'
-                    : 'text-[#4B6886] hover:bg-[#EAF4FF]/70'
+                    ? 'icy-pill-glow'
+                    : 'dark-pill-glass text-[#B9D6EE] hover:text-white'
                 }`}
               >
                 {item}
@@ -205,8 +205,8 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
         </div>
       </div>
 
-      {/* 明亮清新交互式矢量地图（复刻参考图 2 浅蓝白地图 + 悬浮控件 + 水滴坐标） */}
-      <div className="relative w-full overflow-hidden border-b border-[#CFE4F9] bg-[#EEF5FC]">
+      {/* 深海未来科技风交互式矢量地图 */}
+      <div className="relative w-full overflow-hidden border-b border-[#78D2FF]/22 bg-[#04152E]">
         <svg
           viewBox="0 0 380 215"
           className="block h-auto w-full select-none transition-transform duration-300"
@@ -214,32 +214,52 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
           role="img"
           aria-label="沁园门店与服务网点分布示意图"
         >
-          {/* 浅白蓝城市底图 */}
-          <rect x="0" y="0" width="380" height="215" fill="#F2F7FC" />
+          <defs>
+            <radialGradient id="qy-map-bg" cx="50%" cy="45%" r="70%">
+              <stop offset="0%" stopColor="#0C2D59" />
+              <stop offset="100%" stopColor="#04142B" />
+            </radialGradient>
+            <linearGradient id="qy-map-river" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#168BFF" stopOpacity="0.52" />
+              <stop offset="50%" stopColor="#54C8FF" stopOpacity="0.38" />
+              <stop offset="100%" stopColor="#168BFF" stopOpacity="0.48" />
+            </linearGradient>
+          </defs>
 
-          {/* 公园绿块 */}
-          <polygon points="16,130 56,120 68,154 24,162" fill="#D5EEDB" opacity="0.8" />
-          <polygon points="295,12 348,18 342,60 288,52" fill="#D5EEDB" opacity="0.72" />
-          <polygon points="248,162 296,154 304,195 256,200" fill="#D5EEDB" opacity="0.75" />
+          {/* 深海科技底图 */}
+          <rect x="0" y="0" width="380" height="215" fill="url(#qy-map-bg)" />
 
-          {/* 蜿蜒浅蓝水系 */}
+          {/* 科技感区块底纹 */}
+          <polygon points="16,130 56,120 68,154 24,162" fill="#0F396B" opacity="0.55" />
+          <polygon points="295,12 348,18 342,60 288,52" fill="#0F396B" opacity="0.5" />
+          <polygon points="248,162 296,154 304,195 256,200" fill="#0F396B" opacity="0.55" />
+
+          {/* 发光青蓝水系 */}
           <path
             d="M155 225 C 165 182, 232 140, 212 96 C 194 56, 258 28, 300 -10"
             fill="none"
-            stroke="#AED7FA"
-            strokeWidth="20"
+            stroke="url(#qy-map-river)"
+            strokeWidth="22"
+            strokeLinecap="round"
+          />
+          <path
+            d="M155 225 C 165 182, 232 140, 212 96 C 194 56, 258 28, 300 -10"
+            fill="none"
+            stroke="#8CE7FF"
+            strokeOpacity="0.28"
+            strokeWidth="2"
             strokeLinecap="round"
           />
           <path
             d="M-10 56 C 48 62, 108 32, 168 58"
             fill="none"
-            stroke="#C2E2FC"
+            stroke="rgba(54, 178, 255, 0.28)"
             strokeWidth="10"
             strokeLinecap="round"
           />
 
-          {/* 城市白灰路网 */}
-          <g stroke="#FFFFFF" strokeWidth="5.5" strokeLinecap="round">
+          {/* 城市发光路网 */}
+          <g stroke="rgba(130, 212, 255, 0.22)" strokeWidth="4.2" strokeLinecap="round">
             <line x1="0" y1="45" x2="380" y2="95" />
             <line x1="0" y1="128" x2="380" y2="108" />
             <line x1="0" y1="185" x2="380" y2="168" />
@@ -247,7 +267,7 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
             <line x1="158" y1="0" x2="144" y2="215" />
             <line x1="278" y1="0" x2="318" y2="215" />
           </g>
-          <g stroke="#DAE7F5" strokeWidth="1.2">
+          <g stroke="rgba(120, 200, 255, 0.12)" strokeWidth="1">
             <line x1="0" y1="22" x2="380" y2="62" />
             <line x1="0" y1="88" x2="380" y2="74" />
             <line x1="0" y1="156" x2="380" y2="142" />
@@ -255,15 +275,15 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
             <line x1="215" y1="0" x2="236" y2="215" />
           </g>
 
-          {/* 当前位置蓝点 */}
-          <circle cx="212" cy="158" r="14" fill="rgba(30, 136, 255, 0.16)" />
-          <circle cx="212" cy="158" r="6.5" fill="#238CFF" stroke="#FFFFFF" strokeWidth="2.4" />
+          {/* 当前位置蓝光脉冲点 */}
+          <circle cx="212" cy="158" r="15" fill="rgba(104, 216, 255, 0.22)" />
+          <circle cx="212" cy="158" r="6.5" fill="#68D8FF" stroke="#FFFFFF" strokeWidth="2.2" />
           <text
             x="212"
             y="182"
             textAnchor="middle"
-            fill="#2B4666"
-            fontSize="10.5"
+            fill="#CFE8FF"
+            fontSize="10"
             fontWeight="600"
           >
             当前位置
@@ -279,37 +299,33 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
                 onClick={() => setSelectedStoreId(store.id)}
                 className="cursor-pointer"
               >
-                {/* 扩散蓝光波纹 */}
                 <circle
                   cx={store.pinX}
                   cy={store.pinY + 12}
-                  r={isSelected ? '16' : '10'}
-                  fill="rgba(26, 134, 255, 0.2)"
+                  r={isSelected ? '17' : '11'}
+                  fill={isSelected ? 'rgba(104, 216, 255, 0.32)' : 'rgba(22, 139, 255, 0.22)'}
                 />
-                {/* 水滴定位标 */}
                 <path
                   d={`M ${store.pinX} ${store.pinY + 12} C ${store.pinX - 11} ${store.pinY} ${store.pinX - 12} ${store.pinY - 12} ${store.pinX} ${store.pinY - 16} C ${store.pinX + 12} ${store.pinY - 12} ${store.pinX + 11} ${store.pinY} ${store.pinX} ${store.pinY + 12} Z`}
-                  fill={isSelected ? '#168BFF' : '#3BA4FF'}
+                  fill={isSelected ? '#7EE2FF' : '#1E8CFF'}
                   stroke="#FFFFFF"
-                  strokeWidth="2"
+                  strokeWidth="1.8"
                 />
-                {/* 内部白色水滴图标 */}
                 <path
                   d={`M ${store.pinX} ${store.pinY - 9} C ${store.pinX - 3.6} ${store.pinY - 4} ${store.pinX - 3.6} ${store.pinY - 0.5} ${store.pinX} ${store.pinY - 0.5} C ${store.pinX + 3.6} ${store.pinY - 0.5} ${store.pinX + 3.6} ${store.pinY - 4} ${store.pinX} ${store.pinY - 9} Z`}
-                  fill="#FFFFFF"
+                  fill={isSelected ? '#051B38' : '#FFFFFF'}
                 />
-                {/* 门店文字标注 */}
                 {lines.map((line, i) => (
                   <text
                     key={line}
                     x={store.pinX}
                     y={store.pinY + 26 + i * 13}
                     textAnchor="middle"
-                    fill="#0B2242"
-                    fontSize="10.5"
-                    fontWeight="700"
-                    stroke="#F4F9FF"
-                    strokeWidth="2.8"
+                    fill="#FFFFFF"
+                    fontSize="10.2"
+                    fontWeight="600"
+                    stroke="#04152E"
+                    strokeWidth="3"
                     paintOrder="stroke"
                   >
                     {line}
@@ -320,14 +336,14 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
           })}
         </svg>
 
-        {/* 右侧悬浮白色地图控制按钮（复刻参考图 2：+ / - / 图层 / 重新定位） */}
+        {/* 右侧悬浮深海玻璃地图控件 */}
         <div className="absolute right-2.5 top-2.5 flex flex-col gap-2">
-          <div className="flex flex-col overflow-hidden rounded-xl bg-white/95 shadow-md border border-[#D4E6F9]">
+          <div className="liquid-glass flex flex-col overflow-hidden rounded-xl">
             <button
               type="button"
               onClick={() => setMapZoom((z) => Math.min(1.3, Number((z + 0.15).toFixed(2))))}
               aria-label="放大地图"
-              className="flex h-8 w-8 items-center justify-center text-[#1A3557] hover:bg-[#EAF4FF] border-b border-[#E5F0FA]"
+              className="flex h-8 w-8 items-center justify-center text-[#CFE8FF] hover:bg-white/10 hover:text-white border-b border-white/10"
             >
               <Plus className="h-4 w-4" />
             </button>
@@ -335,7 +351,7 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
               type="button"
               onClick={() => setMapZoom((z) => Math.max(0.9, Number((z - 0.15).toFixed(2))))}
               aria-label="缩小地图"
-              className="flex h-8 w-8 items-center justify-center text-[#1A3557] hover:bg-[#EAF4FF]"
+              className="flex h-8 w-8 items-center justify-center text-[#CFE8FF] hover:bg-white/10 hover:text-white"
             >
               <Minus className="h-4 w-4" />
             </button>
@@ -345,7 +361,7 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
             type="button"
             onClick={() => setFilter('全部门店')}
             aria-label="显示全部网点"
-            className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/95 text-[#1A3557] shadow-md border border-[#D4E6F9] hover:bg-[#EAF4FF]"
+            className="liquid-glass flex h-8 w-8 items-center justify-center rounded-xl text-[#CFE8FF] hover:bg-white/10 hover:text-white"
           >
             <Layers className="h-4 w-4" />
           </button>
@@ -354,31 +370,31 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
             type="button"
             onClick={triggerDemoLocate}
             aria-label="重新定位"
-            className="flex flex-col items-center justify-center rounded-xl bg-white/95 px-1 py-1.5 text-[#1A3557] shadow-md border border-[#D4E6F9] hover:bg-[#EAF4FF]"
+            className="liquid-glass flex flex-col items-center justify-center rounded-xl px-1 py-1.5 text-[#CFE8FF] hover:bg-white/10 hover:text-white"
           >
-            <Crosshair className="h-3.5 w-3.5 text-[#168BFF]" />
+            <Crosshair className="h-3.5 w-3.5 text-[#7EE2FF]" />
             <span className="mt-0.5 text-[8.5px] font-medium leading-none">重新定位</span>
           </button>
         </div>
 
         {locateTip && (
-          <div className="absolute left-3 bottom-2.5 rounded-full bg-[#0A2548]/85 px-3 py-1 text-[11px] text-white backdrop-blur-md">
+          <div className="absolute left-3 bottom-2.5 rounded-full border border-[#7EE2FF]/45 bg-[#072044]/90 px-3 py-1 text-[11px] text-[#CFE8FF] backdrop-blur-md">
             {locateTip}
           </div>
         )}
       </div>
 
-      {/* 离我最近的网点列表（复刻参考图 2 白色卡片） */}
+      {/* 离我最近的网点列表（深海液态玻璃卡片） */}
       <div className="flex-1 space-y-3 px-4 pt-3.5 pb-6">
         <div className="flex items-center justify-between">
-          <h3 className="text-[15.5px] font-bold text-[#091E3A]">
+          <h3 className="text-[15.5px] font-bold text-white">
             离我最近的网点 ({filteredStores.length})
           </h3>
-          <span className="text-[11px] text-[#6685A5]">演示网点数据</span>
+          <span className="text-[11px] text-[#8BB4D9]">演示网点数据</span>
         </div>
 
         {filteredStores.length === 0 ? (
-          <div className="light-card rounded-2xl p-5 text-center text-[13px] text-[#4E6E8E]">
+          <div className="liquid-glass rounded-2xl p-5 text-center text-[13px] text-[#B9D6EE]">
             当前筛选条件下暂无演示网点，可切换「全部门店」查看。
           </div>
         ) : (
@@ -391,15 +407,15 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
                   onClick={() => setSelectedStoreId(store.id)}
                   className={`cursor-pointer rounded-2xl p-4 transition-all ${
                     selected
-                      ? 'bg-white border-2 border-[#39A9FF] shadow-[0_10px_26px_-10px_rgba(22,139,255,0.28)]'
-                      : 'light-card hover:border-[#94CEFA]'
+                      ? 'liquid-glass-active'
+                      : 'liquid-glass hover:border-[#8CE7FF]/55'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-[15px] font-bold text-[#081D38] leading-snug">
+                    <h4 className="text-[15px] font-bold text-white leading-snug">
                       {store.name}
                     </h4>
-                    <span className="font-mono-num text-[14px] font-bold text-[#0A1F3C] shrink-0">
+                    <span className="font-mono-num text-[13.5px] font-bold text-[#8CE7FF] shrink-0">
                       {store.distance}
                     </span>
                   </div>
@@ -408,7 +424,7 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
                     {store.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md bg-[#EDF3F9] px-2 py-0.5 text-[11px] font-medium text-[#4D6B8A]"
+                        className="rounded-md border border-[#7EE2FF]/25 bg-[#0A2C56]/75 px-2 py-0.5 text-[11px] font-medium text-[#CFE8FF]"
                       >
                         {tag}
                       </span>
@@ -416,7 +432,7 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
                   </div>
 
                   <div className="mt-2.5 flex items-end justify-between gap-2">
-                    <div className="min-w-0 space-y-0.5 text-[12px] text-[#496786]">
+                    <div className="min-w-0 space-y-0.5 text-[12px] text-[#B9D6EE]">
                       <p className="truncate">{store.address}</p>
                       <p>营业时间：{store.hours}</p>
                     </div>
@@ -429,7 +445,7 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
                           setSelectedStoreId(store.id);
                           setMapZoom(1.15);
                         }}
-                        className="light-blue-cta inline-flex h-8 items-center gap-1 rounded-full px-3 text-[12px] font-semibold"
+                        className="cta-glow inline-flex h-8 items-center gap-1 rounded-full px-3 text-[12px] font-semibold text-white"
                       >
                         <Navigation className="h-3 w-3" />
                         <span>导航</span>
@@ -440,9 +456,9 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
                           e.stopPropagation();
                           onBookStore(`电话咨询/预约到店：${store.name}`);
                         }}
-                        className="inline-flex h-8 items-center gap-1 rounded-full bg-[#EBF4FE] px-3 text-[12px] font-semibold text-[#1E6CC7] hover:bg-[#DDEEFF]"
+                        className="dark-pill-glass inline-flex h-8 items-center gap-1 rounded-full px-3 text-[12px] font-semibold text-[#CFE8FF] hover:text-white"
                       >
-                        <Phone className="h-3 w-3" />
+                        <Phone className="h-3 w-3 text-[#7EE2FF]" />
                         <span>电话</span>
                       </button>
                     </div>
@@ -453,29 +469,28 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
           </div>
         )}
 
-        {/* AI 推荐门店淡蓝横幅（复刻参考图 2） */}
-        <section
-          className="relative flex items-center gap-3 overflow-hidden rounded-2xl border border-[#BBDDFB] p-3.5 shadow-[0_10px_24px_-12px_rgba(22,139,255,0.25)]"
-          style={{
-            background: 'linear-gradient(125deg, #D8EEFF 0%, #F0F8FF 52%, #E2F2FF 100%)',
-          }}
-        >
+        {/* AI 推荐门店深海发光横幅 */}
+        <section className="liquid-glass relative flex items-center gap-3 overflow-hidden rounded-2xl p-3.5">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 bottom-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#7EE2FF]/70 to-transparent"
+          />
           <img
-            src="/assets/extracted/ai_spirit_light.jpg"
+            src="/assets/extracted/ai_spirit_orb.jpg"
             alt="AI 水精灵"
             referrerPolicy="no-referrer"
-            className="h-14 w-14 shrink-0 object-contain mix-blend-multiply select-none"
+            className="h-14 w-14 shrink-0 rounded-full object-cover border border-[#8CE7FF]/45 shadow-[0_0_18px_rgba(104,216,255,0.45)] select-none"
           />
           <div className="min-w-0 flex-1">
-            <h4 className="text-[14.5px] font-extrabold text-[#081D38]">不知道去哪家门店？</h4>
-            <p className="mt-0.5 text-[11.5px] leading-snug text-[#46688A]">
+            <h4 className="text-[14.5px] font-bold text-white">不知道去哪家门店？</h4>
+            <p className="mt-0.5 text-[11.5px] leading-snug text-[#B9D6EE]">
               让我帮你推荐更合适的体验与服务网点。
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenAI('plan')}
-            className="light-blue-cta inline-flex h-8.5 shrink-0 items-center gap-1 rounded-full px-3 text-[12px] font-semibold"
+            className="icy-pill-glow inline-flex h-8.5 shrink-0 items-center gap-1 rounded-full px-3 text-[12px] font-bold"
           >
             <span>AI 帮我推荐</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -483,12 +498,12 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
         </section>
       </div>
 
-      {/* 底部双圆角大按钮（复刻参考图 2：联系人工客服 | 预约到店 ->） */}
-      <div className="sticky bottom-0 z-30 grid grid-cols-2 gap-3 border-t border-[#D3E5F8] bg-white/92 px-4 pt-3 pb-safe backdrop-blur-xl">
+      {/* 底部双圆角大按钮（深海玻璃 + 发光冰蓝主按钮） */}
+      <div className="sticky bottom-0 z-30 grid grid-cols-2 gap-3 border-t border-[#78D2FF]/22 bg-[#051833]/94 px-4 pt-3 pb-safe backdrop-blur-xl">
         <button
           type="button"
           onClick={() => onBookStore('联系沁园人工客服咨询附近体验店')}
-          className="flex h-11 items-center justify-center rounded-full border border-[#8EBCE6] bg-white text-[14px] font-semibold text-[#153D6E] hover:bg-[#F2F8FF] active:scale-95 transition-all"
+          className="dark-pill-glass flex h-11 items-center justify-center rounded-full text-[13.5px] font-semibold text-white hover:border-[#8CE7FF]/60 active:scale-95 transition-all"
         >
           联系人工客服
         </button>
@@ -499,7 +514,7 @@ export function StoreLocatorPage({ onOpenAI, onBookStore }: StoreLocatorPageProp
               activeStore ? `预约到店体验：${activeStore.name}` : '预约沁园体验中心到店咨询',
             )
           }
-          className="light-blue-cta flex h-11 items-center justify-center gap-1.5 rounded-full text-[14px] font-semibold transition-transform"
+          className="icy-pill-glow flex h-11 items-center justify-center gap-1.5 rounded-full text-[13.5px] font-bold transition-transform"
         >
           <span>预约到店</span>
           <ArrowRight className="h-4 w-4" />

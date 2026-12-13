@@ -71,10 +71,10 @@ export function ProductRecommendation({
                 <button
                   type="button"
                   onClick={() => setActiveProduct({ product, reason, matchTag })}
-                  className="icy-pill-glow mt-2.5 inline-flex h-8 items-center gap-1 rounded-full px-3.5 text-[12px] font-bold transition-transform"
+                  className="icy-pill-glow mt-2.5 inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[12px] font-bold transition-transform"
                 >
                   <span>查看详情</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                 </button>
               </div>
             </div>

@@ -648,9 +648,8 @@ export default function App() {
     return parts.length > 0 ? parts.join(' · ') : undefined;
   }, [profile]);
 
-  // 判断当前页面是否为浅色冰雪主题（产品中心 & 门店与服务网点）
-  const isLightPage = subPage === 'stores' || (!subPage && activeTab === 'products');
-  const pageTheme: 'dark' | 'light' = isLightPage ? 'light' : 'dark';
+  // 统一全站深海科技蓝液态玻璃主题
+  const pageTheme: 'dark' | 'light' = 'dark';
 
   // 动态顶部标题与返回按钮判断
   const headerMeta = useMemo(() => {
@@ -728,11 +727,7 @@ export default function App() {
   return (
     <div className="min-h-dvh w-full bg-[#030F21] flex justify-center">
       {/* 390px 手机端单列视口容器（适配 360px–430px 全屏，桌面端居中呈现原生 App 体验） */}
-      <div
-        className={`${
-          isLightPage ? 'light-canvas' : 'ocean-canvas'
-        } relative flex min-h-dvh w-full max-w-[430px] flex-col shadow-[0_0_80px_rgba(0,0,0,0.65)] sm:border-x sm:border-[#78D2FF]/15`}
-      >
+      <div className="ocean-canvas relative flex min-h-dvh w-full max-w-[430px] flex-col shadow-[0_0_80px_rgba(0,0,0,0.65)] sm:border-x sm:border-[#78D2FF]/15">
         <Header
           title={headerMeta.title}
           subtitle={headerMeta.subtitle}

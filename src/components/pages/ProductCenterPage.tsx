@@ -1,4 +1,14 @@
-import { ArrowRight, ChevronRight, MessageCircle, Search, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronRight,
+  Droplets,
+  Filter,
+  Flame,
+  Layers,
+  MessageCircle,
+  Search,
+  X,
+} from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { QINYUAN_DEMO_PRODUCTS } from '../../data/products';
 import type { EntryIntent, ProductItem } from '../../types/water';
@@ -16,31 +26,31 @@ const CATEGORY_CARDS: Array<{
   id: Exclude<CategoryFilter, 'all'>;
   label: string;
   desc: string;
-  thumb: string;
+  icon: typeof Droplets;
 }> = [
   {
     id: 'terminal',
     label: '厨下净水器',
     desc: '家庭直饮与厨房烹饪',
-    thumb: '/assets/extracted/prod_ro_light.jpg',
+    icon: Droplets,
   },
   {
     id: 'desktop',
     label: '台式净饮机',
     desc: '免安装多温即热直饮',
-    thumb: '/assets/extracted/prod_desktop_light.jpg',
+    icon: Flame,
   },
   {
     id: 'prefilter',
     label: '前置过滤器',
     desc: '入户总管首道防护',
-    thumb: '/assets/extracted/prod_prefilter_light.jpg',
+    icon: Filter,
   },
   {
     id: 'central',
     label: '中央净水设备',
     desc: '全屋生活净水与软水',
-    thumb: '/assets/extracted/product_hero_trio.jpg',
+    icon: Layers,
   },
 ];
 
@@ -52,7 +62,8 @@ export function ProductCenterPage({
   const [query, setQuery] = useState('');
   const [activeProduct, setActiveProduct] = useState<ProductItem | null>(null);
 
-  const flagshipProduct = QINYUAN_DEMO_PRODUCTS[0];
+  const flagshipProduct =
+    QINYUAN_DEMO_PRODUCTS.find((p) => p.id === 'qy-demo-ro-flagship') ?? QINYUAN_DEMO_PRODUCTS[0];
 
   const filteredProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -76,47 +87,54 @@ export function ProductCenterPage({
   }, [category, query]);
 
   return (
-    <div className="flex flex-col pb-7 text-[#0B1F3A]">
-      {/* 顶部明亮纯净 Hero（复刻参考图 10：纯净冰雪白蓝背景 + 3D 净水产品家族图） */}
-      <section className="relative pt-4 pb-1 text-center">
-        <p className="text-[13px] font-medium tracking-[0.14em] text-[#456D94]">
-          智慧好水，从选择开始
-        </p>
-        <h2 className="mt-1 px-4 text-[22px] font-extrabold tracking-tight text-[#081D38]">
-          覆盖家庭多场景的智慧净水产品生态
-        </h2>
+    <div className="flex flex-col pb-7 text-white">
+      {/* 顶部深海科技蓝产品生态 Hero */}
+      <section className="relative min-h-[235px] overflow-hidden bg-[#051833] flex items-center">
+        <img
+          src="/assets/extracted/product_flagship_dark.jpg"
+          alt="沁园智慧净水产品生态"
+          referrerPolicy="no-referrer"
+          className="absolute right-0 top-0 h-full w-[78%] object-cover object-center select-none"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, #051833 0%, #051833 32%, rgba(5,24,51,0.78) 54%, rgba(5,24,51,0.12) 84%, transparent 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16"
+          style={{ background: 'linear-gradient(0deg, #051936 0%, transparent 100%)' }}
+        />
 
-        {/* 3D 三机水花主视觉 */}
-        <div className="relative mt-2 overflow-hidden">
-          <img
-            src="/assets/extracted/product_hero_trio.jpg"
-            alt="沁园智慧净水产品家族"
-            referrerPolicy="no-referrer"
-            className="mx-auto block w-full h-auto select-none"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-5"
-            style={{ background: 'linear-gradient(180deg, #ECF6FF 0%, transparent 100%)' }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-6"
-            style={{ background: 'linear-gradient(0deg, #EEF7FF 0%, transparent 100%)' }}
-          />
+        <div className="relative z-10 w-full px-4 py-6">
+          <span className="inline-flex rounded-full border border-[#8CE7FF]/35 bg-[#0A2C56]/80 px-3 py-1 text-[11px] font-medium text-[#CFE8FF] backdrop-blur-md">
+            智慧好水 · 从选择开始
+          </span>
+          <h2 className="mt-2.5 max-w-[230px] text-[23px] font-extrabold leading-snug tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
+            覆盖家庭多场景的
+            <br />
+            智慧净水产品生态
+          </h2>
+          <p className="mt-1.5 max-w-[215px] text-[12px] leading-relaxed text-[#B9D6EE]">
+            演示产品资料库，点击任意设备查看过滤结构与安装说明
+          </p>
         </div>
       </section>
 
-      <div className="space-y-4 px-4 pt-1">
-        {/* 产品分类 2x2 白色卡片（复刻参考图 10） */}
+      <div className="space-y-4 px-4 pt-2">
+        {/* 产品分类 2x2 深海液态玻璃卡片 */}
         <section aria-label="产品分类" className="space-y-2.5">
           <div className="flex items-center justify-between px-0.5">
-            <h3 className="text-[16px] font-bold text-[#091E3A]">产品分类</h3>
+            <h3 className="text-[15.5px] font-bold text-white">产品分类</h3>
             {category !== 'all' && (
               <button
                 type="button"
                 onClick={() => setCategory('all')}
-                className="text-[12px] font-semibold text-[#168BFF] hover:underline"
+                className="text-[12px] font-semibold text-[#7EE2FF] hover:text-white"
               >
                 查看全部产品
               </button>
@@ -125,91 +143,97 @@ export function ProductCenterPage({
 
           <div className="grid grid-cols-2 gap-2.5">
             {CATEGORY_CARDS.map((cat) => {
+              const Icon = cat.icon;
               const active = category === cat.id;
               return (
                 <button
                   key={cat.id}
                   type="button"
                   onClick={() => setCategory(active ? 'all' : cat.id)}
-                  className={`flex items-center gap-2.5 rounded-2xl p-3 text-left transition-all active:scale-[0.98] ${
+                  className={`flex min-h-[68px] items-center gap-2.5 rounded-2xl p-3 text-left transition-all active:scale-[0.98] ${
                     active
-                      ? 'border-2 border-[#168BFF] bg-[#EAF5FF] shadow-[0_8px_20px_-8px_rgba(22,139,255,0.35)]'
-                      : 'light-card hover:border-[#8CCCF9]'
+                      ? 'liquid-glass-active text-white'
+                      : 'liquid-glass text-white hover:border-[#8CE7FF]/55'
                   }`}
                 >
-                  <img
-                    src={cat.thumb}
-                    alt={cat.label}
-                    referrerPolicy="no-referrer"
-                    className="h-11 w-11 shrink-0 rounded-xl object-cover border border-[#D4E7FA]"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[13.5px] font-bold text-[#091E3A] truncate">
-                      {cat.label}
-                    </div>
-                    <div className="mt-0.5 text-[11px] text-[#5C7A99] truncate">{cat.desc}</div>
+                  <div
+                    className={`flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-xl border ${
+                      active
+                        ? 'border-white/55 bg-white/20 text-white'
+                        : 'border-[#7EE2FF]/32 bg-[#168BFF]/22 text-[#7EE2FF]'
+                    }`}
+                  >
+                    <Icon className="h-4.5 w-4.5" />
                   </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-[#89A8C7]" />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[13.5px] font-bold text-white truncate">{cat.label}</div>
+                    <div className="mt-0.5 text-[10.5px] text-[#9AC9EC] truncate">{cat.desc}</div>
+                  </div>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-[#7FA6CB]" />
                 </button>
               );
             })}
           </div>
         </section>
 
-        {/* AI 智能选购入口（复刻参考图 10：淡蓝晶莹背景 + 亮色水精灵 + 冰蓝描边按钮） */}
+        {/* AI 智能选购入口（深海蓝玻璃发光卡 + 3D AI 水精灵） */}
         <section aria-label="AI 智能选购入口" className="space-y-2">
-          <h3 className="px-0.5 text-[16px] font-bold text-[#091E3A]">AI 智能选购入口</h3>
+          <h3 className="px-0.5 text-[15.5px] font-bold text-white">AI 智能选购入口</h3>
 
-          <div
-            className="relative overflow-hidden rounded-2xl border border-[#B8DCFA] p-4 shadow-[0_12px_28px_-12px_rgba(22,139,255,0.28)]"
-            style={{
-              background:
-                'linear-gradient(125deg, #F8FCFF 0%, #E7F5FF 48%, #BBE3FF 100%)',
-            }}
-          >
+          <div className="liquid-glass relative overflow-hidden rounded-2xl p-4">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-10 bottom-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#7EE2FF]/75 to-transparent"
+            />
             <img
-              src="/assets/extracted/ai_spirit_light.jpg"
+              src="/assets/extracted/ai_spirit_orb.jpg"
               alt="沁园 AI 水精灵"
               referrerPolicy="no-referrer"
-              className="pointer-events-none absolute -right-2 top-1/2 h-[128px] w-[128px] -translate-y-1/2 object-contain mix-blend-multiply opacity-95 select-none"
+              className="pointer-events-none absolute -right-2 top-1/2 h-[126px] w-[126px] -translate-y-1/2 rounded-full object-cover opacity-95 select-none"
+              style={{
+                maskImage: 'radial-gradient(circle, black 54%, transparent 76%)',
+                WebkitMaskImage: 'radial-gradient(circle, black 54%, transparent 76%)',
+              }}
             />
-            <div className="relative z-10 max-w-[66%]">
-              <h4 className="text-[16.5px] font-extrabold text-[#081D38]">
-                不知道选哪款？让 AI 帮你
-              </h4>
-              <p className="mt-1 text-[12px] leading-relaxed text-[#46688A]">
+            <div className="relative z-10 max-w-[68%]">
+              <h4 className="text-[16px] font-bold text-white">不知道选哪款？让 AI 帮你</h4>
+              <p className="mt-1 text-[12px] leading-relaxed text-[#B9D6EE]">
                 告诉我家庭人数、用水需求和预算，智能推荐适合的配置方案
               </p>
               <button
                 type="button"
                 onClick={() => onOpenAI('purifier')}
-                className="light-icy-btn mt-3 inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-bold transition-transform"
+                className="icy-pill-glow mt-3 inline-flex h-8.5 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[12.5px] font-bold transition-transform"
               >
                 <span>AI 帮我选购</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" />
               </button>
             </div>
           </div>
         </section>
 
-        {/* 年度旗舰主推大卡（复刻参考图 10） */}
+        {/* 年度旗舰主推大卡（深海玻璃质感） */}
         {category === 'all' && !query.trim() && (
           <section
             onClick={() => setActiveProduct(flagshipProduct)}
-            className="light-card relative cursor-pointer overflow-hidden rounded-2xl p-4 transition-all hover:border-[#6EC2FB]"
+            className="liquid-glass relative cursor-pointer overflow-hidden rounded-2xl p-4 transition-all hover:border-[#8CE7FF]/60"
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-12 bottom-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#7EE2FF]/65 to-transparent"
+            />
             <div className="flex items-center gap-3">
               <div className="min-w-0 flex-1">
-                <span className="inline-flex rounded-full bg-[#E3F3FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#1270D6]">
+                <span className="inline-flex rounded-full border border-[#7EE2FF]/35 bg-[#0D3466]/80 px-2.5 py-0.5 text-[11px] font-medium text-[#9EEBFF]">
                   年度旗舰 · 演示主推
                 </span>
-                <h4 className="mt-2 text-[16.5px] font-extrabold leading-snug text-[#081D38]">
+                <h4 className="mt-2 text-[16px] font-bold leading-snug text-white">
                   {flagshipProduct.name}
                 </h4>
-                <p className="mt-1 text-[12px] leading-relaxed text-[#4A6B8C]">
+                <p className="mt-1 text-[12px] leading-relaxed text-[#B9D6EE]">
                   {flagshipProduct.tagline}
                 </p>
-                <p className="mt-1 text-[11.5px] text-[#6080A0]">
+                <p className="mt-1 text-[11.5px] text-[#8BB4D9]">
                   适用场景：{flagshipProduct.suitableFamily}
                 </p>
 
@@ -219,39 +243,39 @@ export function ProductCenterPage({
                     e.stopPropagation();
                     setActiveProduct(flagshipProduct);
                   }}
-                  className="light-icy-btn mt-3 inline-flex h-8.5 items-center gap-1 rounded-full px-4 text-[12.5px] font-bold transition-transform"
+                  className="icy-pill-glow mt-3 inline-flex h-8.5 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-4 text-[12.5px] font-bold transition-transform"
                 >
                   <span>查看详情</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                 </button>
               </div>
 
               <img
-                src="/assets/extracted/product_flagship_light.jpg"
+                src="/assets/extracted/product_flagship_dark.jpg"
                 alt={flagshipProduct.name}
                 referrerPolicy="no-referrer"
-                className="h-34 w-28 shrink-0 rounded-xl object-cover border border-[#DCEBFB]"
+                className="h-32 w-28 shrink-0 rounded-xl object-cover border border-[#78D2FF]/26"
               />
             </div>
           </section>
         )}
 
-        {/* 紧凑亮色搜索框 */}
-        <div className="flex items-center gap-2 rounded-full border border-[#BBD8F4] bg-white/90 px-3.5 h-10 shadow-xs focus-within:border-[#168BFF] transition-colors">
-          <Search className="h-4 w-4 shrink-0 text-[#6A8AAC]" />
+        {/* 深海玻璃搜索框 */}
+        <div className="dark-pill-glass flex h-10.5 items-center gap-2 rounded-full px-4 focus-within:border-[#8CE7FF]/70 transition-colors">
+          <Search className="h-4 w-4 shrink-0 text-[#7EE2FF]" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜索厨下净水、台式、前置或中央软水…"
-            className="h-full min-w-0 flex-1 bg-transparent text-[13px] text-[#0A1F3C] placeholder:text-[#7E9BB8] focus:outline-none"
+            className="h-full min-w-0 flex-1 bg-transparent text-[13px] text-white placeholder:text-[#86ACD0] focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="清空搜索"
-              className="text-[#6A8AAC] hover:text-[#0A1F3C]"
+              className="text-[#9AC9EC] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -260,25 +284,25 @@ export function ProductCenterPage({
 
         {/* 演示产品库列表 */}
         <section className="space-y-2.5" aria-label="产品列表">
-          <div className="flex items-center justify-between px-0.5 text-[12px] text-[#5B7A9A]">
-            <span className="font-semibold text-[#0B2242]">
+          <div className="flex items-center justify-between px-0.5 text-[12px] text-[#9AC9EC]">
+            <span className="font-semibold text-white">
               {category === 'all'
                 ? '全系列推荐（演示型号）'
                 : `${CATEGORY_CARDS.find((c) => c.id === category)?.label}（${filteredProducts.length}）`}
             </span>
-            <span>点击查看深海详情页</span>
+            <span>点击查看详情</span>
           </div>
 
           {filteredProducts.length === 0 ? (
-            <div className="light-card rounded-2xl p-6 text-center">
-              <p className="text-[14px] font-medium text-[#0A1F3C]">未找到匹配的净水设备</p>
+            <div className="liquid-glass rounded-2xl p-6 text-center">
+              <p className="text-[14px] font-medium text-white">未找到匹配的净水设备</p>
               <button
                 type="button"
                 onClick={() => {
                   setCategory('all');
                   setQuery('');
                 }}
-                className="mt-2 text-[13px] font-semibold text-[#168BFF] underline underline-offset-4"
+                className="mt-2 text-[13px] font-semibold text-[#7EE2FF] underline underline-offset-4"
               >
                 重置筛选条件
               </button>
@@ -289,28 +313,32 @@ export function ProductCenterPage({
                 <article
                   key={product.id}
                   onClick={() => setActiveProduct(product)}
-                  className="light-card flex cursor-pointer items-center gap-3 rounded-2xl p-3.5 transition-all hover:border-[#7AC4FA] active:scale-[0.99]"
+                  className="liquid-glass cursor-pointer rounded-2xl p-3.5 transition-all hover:border-[#8CE7FF]/55 active:scale-[0.99]"
                 >
-                  <ProductVisual type={product.visualType} size="card" theme="light" />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[11px] font-semibold text-[#168BFF]">
-                      {product.categoryLabel}
+                  <div className="flex items-center gap-3.5">
+                    <ProductVisual type={product.visualType} size="card" theme="dark" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[11px] font-semibold text-[#7EE2FF]">
+                        {product.categoryLabel}
+                      </div>
+                      <h4 className="mt-0.5 text-[14.5px] font-bold leading-snug text-white">
+                        {product.name}
+                      </h4>
+                      <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#B9D6EE]">
+                        {product.tagline}
+                      </p>
                     </div>
-                    <h4 className="mt-0.5 text-[14.5px] font-bold leading-snug text-[#081D38]">
-                      {product.name}
-                    </h4>
-                    <p className="mt-0.5 line-clamp-1 text-[12px] text-[#537494]">
-                      {product.tagline}
-                    </p>
-                    <div className="mt-2 flex items-center justify-between gap-2">
-                      <span className="font-mono-num text-[12px] font-semibold text-[#2E5782]">
-                        {product.priceRange}
-                      </span>
-                      <span className="light-icy-btn inline-flex h-7 items-center gap-0.5 rounded-full px-3 text-[11.5px] font-bold">
-                        查看详情
-                        <ArrowRight className="h-3 w-3" />
-                      </span>
-                    </div>
+                  </div>
+
+                  {/* 底部整宽栏：左侧参考价单行显示，右侧查看详情永不换行 */}
+                  <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/10 pt-2.5">
+                    <span className="min-w-0 flex-1 truncate font-mono-num text-[11.5px] font-medium text-[#9AC9EC]">
+                      {product.priceRange}
+                    </span>
+                    <span className="icy-pill-glow inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[12px] font-bold">
+                      <span>查看详情</span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                    </span>
                   </div>
                 </article>
               ))}
@@ -318,18 +346,18 @@ export function ProductCenterPage({
           )}
         </section>
 
-        {/* 底部轻提示条（复刻参考图 10 底部） */}
+        {/* 底部 AI 顾问入口条 */}
         <button
           type="button"
           onClick={() => onOpenAI('purifier')}
-          className="flex w-full items-center justify-center gap-1.5 rounded-full bg-white/75 border border-[#C6E1FA] py-2.5 text-[12.5px] font-medium text-[#2E547A] hover:bg-white transition-colors"
+          className="dark-pill-glass flex w-full items-center justify-center gap-1.5 rounded-full py-2.5 text-[12.5px] font-medium text-[#CFE8FF] hover:border-[#8CE7FF]/55 hover:text-white transition-colors"
         >
-          <MessageCircle className="h-4 w-4 text-[#168BFF]" />
+          <MessageCircle className="h-4 w-4 text-[#7EE2FF]" />
           <span>AI 智能顾问 · 随时解答用水选型疑问</span>
         </button>
       </div>
 
-      {/* 深海科技全屏产品详情抽屉（复刻参考图 8） */}
+      {/* 深海科技全屏产品详情抽屉 */}
       <ProductDetailSheet
         product={activeProduct}
         onClose={() => setActiveProduct(null)}
