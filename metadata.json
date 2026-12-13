@@ -1,0 +1,6 @@
+{
+  "name": "沁园 AI 水健康管家",
+  "description": "懂你的水，更懂你的家。AI 驱动的家庭智慧水生活顾问，提供家庭用水需求分析、净水设备配置建议与全屋智慧用水方案。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

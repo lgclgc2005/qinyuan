@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-ocean: #061b38;
+    --bg-deep: #0b2d55;
+    --accent-tech: #168bff;
+    --accent-glacier: #68d8ff;
+    --glass-fill: rgba(120, 200, 255, 0.11);
+    --glass-border: rgba(120, 210, 255, 0.24);
+    --text-primary: #ffffff;
+    --text-secondary: #b9d6ee;
+  }
+
+  html {
+    font-family: "Noto Sans SC", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    background-color: #030f21;
+    color: #ffffff;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Deep oceanic radial studio lighting backdrop for dark pages */
+.ocean-canvas {
+  background:
+    radial-gradient(ellipse 115% 48% at 50% -4%, rgba(22, 139, 255, 0.34) 0%, rgba(11, 45, 85, 0.45) 45%, rgba(6, 27, 56, 0) 76%),
+    radial-gradient(ellipse 80% 38% at 88% 36%, rgba(104, 216, 255, 0.12) 0%, rgba(6, 27, 56, 0) 68%),
+    radial-gradient(ellipse 90% 45% at 15% 84%, rgba(22, 139, 255, 0.14) 0%, rgba(6, 27, 56, 0) 70%),
+    linear-gradient(180deg, #072247 0%, #051936 38%, #041328 100%);
+}
+
+/* Bright icy-white sky canvas for Product Center & Store Locator */
+.light-canvas {
+  background:
+    radial-gradient(ellipse 120% 42% at 50% 0%, #ffffff 0%, #e7f4ff 52%, #edf6fe 100%),
+    linear-gradient(180deg, #e5f3ff 0%, #f4faff 36%, #ebf5fe 75%, #e4f1fd 100%);
+  color: #0b1f3a;
+}
+
+/* Crisp light-theme elevated card */
+.light-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(186, 217, 246, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 26px -12px rgba(24, 96, 176, 0.18);
+}
+
+/* Light-theme icy blue outline pill button (Product Center "AI 帮我选购 ->", "查看详情 ->") */
+.light-icy-btn {
+  background: linear-gradient(180deg, #eef8ff 0%, #cbeaff 100%);
+  border: 1.5px solid #88cbfa;
+  color: #09264a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 6px 16px -6px rgba(22, 139, 255, 0.35);
+}
+
+.light-icy-btn:active {
+  transform: scale(0.97);
+}
+
+/* Light-theme vibrant blue CTA button (Store Locator "预约到店 ->", "导航") */
+.light-blue-cta {
+  background: linear-gradient(90deg, #1a86ff 0%, #3bb6ff 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 8px 20px -6px rgba(26, 134, 255, 0.55);
+}
+
+.light-blue-cta:active {
+  transform: scale(0.97);
+}
+
+/* Liquid Glass dark card with crisp top/bottom cyan rim */
+.liquid-glass {
+  background: linear-gradient(
+    148deg,
+    rgba(30, 82, 138, 0.42) 0%,
+    rgba(13, 46, 88, 0.54) 55%,
+    rgba(7, 29, 60, 0.68) 100%
+  );
+  border: 1px solid rgba(140, 214, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(212, 242, 255, 0.28),
+    0 10px 28px -12px rgba(2, 10, 26, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.liquid-glass-strong {
+  background: linear-gradient(
+    180deg,
+    rgba(9, 36, 72, 0.9) 0%,
+    rgba(5, 22, 46, 0.94) 100%
+  );
+  border-color: rgba(135, 212, 255, 0.22);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.liquid-glass-light-bar {
+  background: rgba(242, 249, 255, 0.88);
+  border-color: rgba(176, 212, 244, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.liquid-glass-active {
+  background: linear-gradient(
+    135deg,
+    rgba(104, 216, 255, 0.32) 0%,
+    rgba(22, 139, 255, 0.42) 60%,
+    rgba(14, 92, 198, 0.52) 100%
+  );
+  border: 1px solid rgba(154, 232, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 22px -4px rgba(22, 139, 255, 0.58);
+}
+
+/* Signature icy-white-cyan glowing pill button (matches mockups 1, 3, 4, 6, 7, 8) */
+.icy-pill-glow {
+  background: linear-gradient(90deg, #5cc6ff 0%, #c8f3ff 50%, #6bd0ff 100%);
+  border: 1.5px solid #e2f9ff;
+  color: #051c3a;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    0 0 24px -2px rgba(104, 216, 255, 0.78);
+}
+
+.icy-pill-glow:active {
+  transform: scale(0.98);
+}
+
+/* Unselected rounded glass pill (matches mockup 4 options & bottom secondary buttons) */
+.dark-pill-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(36, 74, 118, 0.58) 0%,
+    rgba(18, 46, 82, 0.66) 100%
+  );
+  border: 1px solid rgba(154, 218, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(220, 245, 255, 0.26),
+    0 6px 16px -10px rgba(2, 10, 24, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.cta-glow {
+  background: linear-gradient(135deg, #32b8ff 0%, #168bff 55%, #0e6ee0 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 8px 24px -6px rgba(22, 139, 255, 0.68);
+}
+
+.cta-glow:active {
+  transform: scale(0.98);
+}
+
+/* Safe area helpers */
+.pb-safe {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+/* Keyframe animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes waterFlowDash {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 12s linear infinite;
+}
+
+.animate-orbit-fast {
+  animation: orbitSpin 3.2s linear infinite;
+}
+
+.animate-water-flow {
+  animation: waterFlowDash 1.8s linear infinite;
+}
+
+.animate-ripple {
+  animation: rippleExpand 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Custom sleek thin scrollbar inside mobile frame */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(104, 216, 255, 0.24);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-orbit-slow,
+  .animate-orbit-fast,
+  .animate-water-flow,
+  .animate-ripple {
+    animation: none !important;
+  }
+}
